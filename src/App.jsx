@@ -1,25 +1,26 @@
 import { Routes, Route } from "react-router-dom"
-import NavBar from "./components/Navbar"
+import Layout from "./components/Layout"
 
 import Home from "./pages/Home"
 import Projects from "./pages/Projects"
+import ProjectDetail from "./pages/ProjectDetail"
 import About from "./pages/About"
 import Contact from "./pages/Contact"
+import Resume from "./pages/Resume"
+
 
 export default function App() {
   return (
-    <div style={{ maxWidth: 960, margin: "0 auto", padding: "0 16px" }}>
-      <NavBar />
-
+    <Layout>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-
-        {/* Optional: basic 404 */}
+        <Route path="/resume" element={<Resume />} />
         <Route path="*" element={<p>Page not found.</p>} />
       </Routes>
-    </div>
+    </Layout>
   )
 }
