@@ -45,13 +45,24 @@ export default function Home() {
       </div>
 
       <div>
-        <h2 style={{ margin: "0 0 14px" }}>Featured</h2>
-        <div style={{ display: "grid", gap: 12 }}>
+        <div className="projects-grid" style={{ marginTop: 16 }}>
           {featured.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
+
+
       </div>
+
+      <section className="container stack">
+        <h2>Skills</h2>
+        <div className="two-col">
+          <div>Design</div>
+          <div>Development</div>
+        </div>
+      </section>
+
+
     </section>
   )
 }
